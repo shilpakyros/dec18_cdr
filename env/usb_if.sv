@@ -1,0 +1,163 @@
+interface usb_if(input logic clk);
+
+  import usb_phy_pkg::*;
+
+
+  // ----------------------------------------------------------
+  // Reset, clock enable and testbench controls
+  // ----------------------------------------------------------
+
+  logic rst_n;
+  logic sie_clk_en;
+  logic sie_gate;
+  logic diag_mode;
+
+  int unsigned     sie_violation_count;
+  longint unsigned cycle_count;
+
+
+  // ----------------------------------------------------------
+  // Device speed capability and active PHY speed
+  // ----------------------------------------------------------
+
+  speed_t speed;
+  speed_t phy_speed;
+
+
+  // ----------------------------------------------------------
+  // Device-control inputs
+  // ----------------------------------------------------------
+
+  logic connect_en;
+  logic hs_squelch;
+  logic wakeup_req;
+
+  // test_sel is valid only while test_mode_active is asserted.
+  logic       test_mode_active;
+  logic [7:0] test_sel;
+
+
+  // ----------------------------------------------------------
+  // Device-control outputs
+  // ----------------------------------------------------------
+
+  logic pu_en;
+  logic hs_term_en;
+  logic chirp_k_en;
+  logic resume_k_en;
+  logic suspended;
+
+  // Registered at the SIE clock-enable boundary.
+  logic bus_idle;
+
+
+  // ----------------------------------------------------------
+  // SIE-to-PHY TX interface
+  // ----------------------------------------------------------
+
+  logic sof;
+
+  logic sie_valid;
+  logic sie_sop;
+  logic sie_eop;
+  logic sie_ready;
+
+  logic [7:0] sie_data;
+
+
+  // ----------------------------------------------------------
+  // PHY-to-SIE RX interface
+  // ----------------------------------------------------------
+
+  logic [7:0] data_out;
+
+  logic rx_valid;
+  logic rx_active;
+  logic rx_sop;
+  logic rx_eop;
+
+  logic rx_stuff_err;
+  logic rx_align_err;
+  logic rx_line_err;
+  logic rx_sync_err;
+  logic rx_bus_reset;
+
+
+  // ----------------------------------------------------------
+  // Digital PHY line signals
+  // ----------------------------------------------------------
+
+  logic dp;
+  logic dm;
+
+  logic analog_dp;
+  logic analog_dm;
+
+
+  // ----------------------------------------------------------
+  // Internal observations for removed phy_top ports
+  //
+  // These are verification taps, not PHY ports.
+  // ----------------------------------------------------------
+
+  logic       tx_valid;
+  logic       rx_error;
+  logic [1:0] line_state;
+
+
+  // ----------------------------------------------------------
+  // Other internal verification taps
+  // ----------------------------------------------------------
+
+  logic rx_eb_overflow;
+  logic cdr_strobe;
+  logic tx_underrun;
+
+
+  // ----------------------------------------------------------
+  // CDR first-strobe alignment observations
+  // ----------------------------------------------------------
+
+  logic cdr_edge_detect;
+  logic cdr_dp_out;
+  logic cdr_dm_out;
+
+
+  // ----------------------------------------------------------
+  // HS CDR retimer and speed-mux observations
+  //
+  // Two-bit line-state vectors use:
+  //   [1] = D+
+  //   [0] = D-
+  // ----------------------------------------------------------
+
+  logic cdr_is_hs;
+  logic cdr_hs_en;
+  logic cdr_fsls_en;
+
+  logic [1:0] cdr_hs_meta;
+  logic [1:0] cdr_hs_ff;
+  logic [1:0] cdr_hs_out;
+  logic [1:0] cdr_fsls_out;
+
+  logic cdr_hs_strobe;
+  logic cdr_fsls_strobe;
+
+
+  // ----------------------------------------------------------
+  // PHY-01 reset / elastic-buffer observations
+  // ----------------------------------------------------------
+
+  logic [31:0] phy01_eb_level;
+  logic [1:0]  phy01_selected_speed;
+
+
+  // ----------------------------------------------------------
+  // RX drain observations
+  // ----------------------------------------------------------
+
+  logic ctrl_drain;
+  logic ctrl_sync_search_en;
+  logic ctrl_line_j;
+
+endinterface

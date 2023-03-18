@@ -1,0 +1,144 @@
+
+#
+# Preferences
+#
+preferences set plugin-enable-svdatabrowser-new 1
+preferences set plugin-enable-groupscope 0
+preferences set plugin-enable-interleaveandcompare 0
+preferences set plugin-enable-waveformfrequencyplot 0
+
+#
+# Databases
+#
+database require wave -search {
+	./wave.shm/wave.trn
+	/scratch/login_users/train11/darshanr/USB_PHY_Xcelium_scoreboard_update/sim/wave.shm/wave.trn
+}
+
+#
+# Markers
+#
+set time 94150817.62ns
+if {[catch {marker new -name  {Marker 1} -time $time}] != ""} {
+    marker set -using {Marker 1} -time $time
+}
+set time 132635236.193262ns
+if {[catch {marker new -name  {Marker 4} -time $time}] != ""} {
+    marker set -using {Marker 4} -time $time
+}
+set time 132635441.401661ns
+if {[catch {marker new -name  {Marker 5} -time $time}] != ""} {
+    marker set -using {Marker 5} -time $time
+}
+set time 102838718.325047ns
+if {[catch {marker new -name  {Marker 3} -time $time}] != ""} {
+    marker set -using {Marker 3} -time $time
+}
+set time 94151362.420093ns
+if {[catch {marker new -name  {Marker 2} -time $time}] != ""} {
+    marker set -using {Marker 2} -time $time
+}
+
+#
+# Mnemonic Maps
+#
+mmap new  -reuse -name {Boolean as Logic} -radix %b -contents {{%c=FALSE -edgepriority 1 -shape low}
+{%c=TRUE -edgepriority 1 -shape high}}
+mmap new  -reuse -name {Example Map} -radix %x -contents {{%b=11???? -bgcolor orange -label REG:%x -linecolor yellow -shape bus}
+{%x=1F -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=2C -bgcolor red -label ERROR -linecolor white -shape EVENT}
+{%x=* -label %x -linecolor gray -shape bus}}
+
+#
+# Waveform windows
+#
+if {[catch {window new WaveWindow -name "Waveform 1" -geometry 1920x971+0+31}] != ""} {
+    window geometry "Waveform 1" 1920x971+0+31
+}
+window target "Waveform 1" on
+waveform using {Waveform 1}
+waveform sidebar select designbrowser
+waveform set \
+    -primarycursor TimeA \
+    -signalnames name \
+    -signalwidth 175 \
+    -units ns \
+    -valuewidth 75
+waveform baseline set -time 0
+
+set id [waveform add -signals  {
+	wave::top_tb.dut.clk
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.rst_n
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.sie_clk_en
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.wakeup_req
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.resume_k_en
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.bus_idle
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.bus_idle_fsm
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.u_spd.bus_idle
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.suspended
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.tx_valid
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dm
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.dp
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.u_spd.st_q[3:0]}
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.u_spd.st_n[3:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.u_spd.rwu_pend
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.u_spd.idle_us[13:0]}
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.u_spd.tick_us
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.u_spd.bus_act
+	} ]
+set id [waveform add -signals  {
+	wave::top_tb.dut.u_spd.bus_idle_i
+	} ]
+set id [waveform add -signals  {
+	{wave::top_tb.dut.u_spd.tmr_us[13:0]}
+	} ]
+
+waveform xview limits 9607048.384456ns 9607085.395318ns
+
+#
+# Waveform Window Links
+#
+
+#
+# Console windows
+#
+console set -windowname Console
+window geometry Console 600x250+0+0
+
+#
+# Layout selection
+#
